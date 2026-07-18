@@ -1,0 +1,10 @@
+apiVersion: v2
+name: benflux-ui
+description: Benflux — UI Library Documentation
+type: application
+version: 1.0.0
+
+dependencies:
+  - name: benflux-helm-common
+    version: "0.1.1"
+    repository: "https://charts.benfluxgroup.com"

@@ -1,0 +1,29 @@
+replicaCount: 1
+image:
+  repository: ghcr.io/benflux-company/benflux-ui
+  tag: latest
+  pullPolicy: Always
+service:
+  port: 80
+  targetPort: 3000
+ingress:
+  enabled: true
+  host: benflux-ui-dev.benfluxgroup.com
+  extraAnnotations:
+    nginx.ingress.kubernetes.io/auth-url: "https://auth-dev.benfluxgroup.com/verify-staff"
+    nginx.ingress.kubernetes.io/auth-signin: "https://auth-dev.benfluxgroup.com/login?rd=$escaped_request_uri"
+healthCheck:
+  path: /
+autoscaling:
+  enabled: false
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+env:
+  NODE_ENV: production
+  APP_ENV: dev
+  PORT: "3000"
